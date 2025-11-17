@@ -3,128 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <title>Cadastro de Solicitação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            background-color: #f4f7f6; /* Fundo cinza claro */
-            color: #333;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #ede7f6);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            height: auto;
-            margin: 0;
+            padding: 20px;
         }
-        .container {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px; /* Raio menor */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombra mais suave */
-            width: 400px;
-            animation: fadeIn 0.4s ease-out;
+
+        .form-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            animation: slideUp 0.5s ease-out;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
         h1 {
             text-align: center;
-            color: #222; /* Título mais escuro */
-            margin-bottom: 30px;
-            font-size: 24px;
-            font-weight: 600;
+            font-size: 26px;
+            color: #4a148c;
+            margin-bottom: 25px;
         }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
         label {
-            font-weight: 600;
             display: block;
-            margin-bottom: 5px;
-            color: #555; /* Cor da label mais suave */
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
         }
+
         input[type="text"], input[type="date"] {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #dcdcdc; /* Borda mais clara */
-            border-radius: 5px;
-            margin-bottom: 20px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
         }
+
         input:focus {
-            border-color: #00897b; /* Destaque verde no foco */
-            box-shadow: 0 0 5px rgba(0, 137, 123, 0.3); /* Sombra verde */
+            border-color: #7e57c2;
             outline: none;
         }
+
         button {
             width: 100%;
-            padding: 12px;
-            background-color: #00897b; /* Botão verde */
-            color: #fff;
-            border: none;
-            border-radius: 5px;
+            padding: 14px;
+            background: linear-gradient(to right, #7e57c2, #5c6bc0);
+            color: white;
             font-size: 16px;
             font-weight: bold;
+            border: none;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background 0.25s;
+            transition: background 0.3s;
         }
+
         button:hover {
-            background-color: #00695c; /* Verde mais escuro no hover */
+            background: linear-gradient(to right, #5c6bc0, #3949ab);
         }
-        a {
+
+        .back-link {
             display: block;
             text-align: center;
             margin-top: 20px;
-            color: #00897b; /* Link verde */
-            font-weight: 600;
+            color: #5c6bc0;
             text-decoration: none;
+            font-weight: 600;
         }
-        a:hover {
-            color: #00695c; /* Verde mais escuro no hover */
+
+        .back-link:hover {
+            color: #3f51b5;
         }
     </style>
 </head>
 
 <body>
-<div class="container">
+<div class="form-card">
     <h1>Cadastro de Solicitação</h1>
 
     <form th:action="${acao} == null ? '/solicitacao' : ${acao}" method="post">
+        <div class="form-group">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo"
+                   th:value="${acao != null} ? ${solicitacao.titulo} : ''" required>
+        </div>
 
-        <label for="titulo">Título</label>
-        <input type="text" id="titulo" name="titulo"
-               th:value="${acao != null} ? ${solicitacao.titulo} : ''" required>
+        <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <input type="text" id="descricao" name="descricao"
+                   th:value="${acao != null} ? ${solicitacao.descricao} : ''" required>
+        </div>
 
-        <label for="descricao">Descrição</label>
-        <input type="text" id="descricao" name="descricao"
-               th:value="${acao != null} ? ${solicitacao.descricao} : ''" required>
+        <div class="form-group">
+            <label for="prazo">Prazo</label>
+            <input type="text" id="prazo" name="prazo"
+                   th:value="${acao != null} ? ${solicitacao.prazo} : ''" required>
+        </div>
 
-        <label for="prazo">Prazo</label>
-        <input type="text" id="prazo" name="prazo"
-               th:value="${acao != null} ? ${solicitacao.prazo} : ''" required>
+        <div class="form-group">
+            <label for="autor">Autor</label>
+            <input type="text" id="autor" name="autor"
+                   th:value="${acao != null} ? ${solicitacao.autor} : ''" required>
+        </div>
 
-        <label for="autor">Autor</label>
-        <input type="text" id="autor" name="autor"
-               th:value="${acao != null} ? ${solicitacao.autor} : ''" required>
+        <div class="form-group">
+            <label for="setor">Setor</label>
+            <input type="text" id="setor" name="setor"
+                   th:value="${acao != null} ? ${solicitacao.setor} : ''" required>
+        </div>
 
-        <label for="setor">Setor</label>
-        <input type="text" id="setor" name="setor"
-               th:value="${acao != null} ? ${solicitacao.setor} : ''" required>
+        <div class="form-group">
+            <label for="responsavel">Responsável</label>
+            <input type="text" id="responsavel" name="responsavel"
+                   th:value="${acao != null} ? ${solicitacao.responsavel} : ''" required>
+        </div>
 
-        <label for="responsavel">Responsável</label>
-        <input type="text" id="responsavel" name="responsavel"
-               th:value="${acao != null} ? ${solicitacao.responsavel} : ''" required>
+        <div class="form-group">
+            <label for="status">Status</label>
+            <input type="text" id="status" name="status"
+                   th:value="${acao != null} ? ${solicitacao.status} : ''" required>
+        </div>
 
-        <label for="status">Status</label>
-        <input type="text" id="status" name="status"
-               th:value="${acao != null} ? ${solicitacao.status} : ''" required>
-
-        <label for="prioridade">Prioridade</label>
-        <input type="text" id="prioridade" name="prioridade"
-               th:value="${acao != null} ? ${solicitacao.prioridade} : ''" required>
+        <div class="form-group">
+            <label for="prioridade">Prioridade</label>
+            <input type="text" id="prioridade" name="prioridade"
+                   th:value="${acao != null} ? ${solicitacao.prioridade} : ''" required>
+        </div>
 
         <button type="submit">Salvar</button>
     </form>
 
-    <a href="/solicitacao">Voltar à lista</a>
+    <a class="back-link" href="/solicitacao">Voltar à lista</a>
 </div>
 </body>
 </html>
